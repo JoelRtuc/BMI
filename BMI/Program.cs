@@ -14,8 +14,9 @@
             string metricImperial = Console.ReadLine();
 
             Console.WriteLine("Your BMI is: " + CalculateBMI(weight, height, metricImperial));
+            //man kan också göra såhär: Console.WriteLine("Your BMI is: " + CalculateBMI(heightInMeters: height, weightInKg: weight, metricImperial: metricImperial))
         }
-        
+
         static double CalculateBMI(double weightInKg, double heightInMeters, string metricImperial)
         {
             if(weightInKg <= 0 || heightInMeters <= 0)
