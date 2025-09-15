@@ -2,7 +2,7 @@
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static void Main()
         {
             double weight, height;
 
@@ -15,18 +15,25 @@
 
             Console.WriteLine("Your BMI is: " + CalculateBMI(weight, height, metricImperial));
         }
-
+        
         static double CalculateBMI(double weightInKg, double heightInMeters, string metricImperial)
         {
+            if(weightInKg <= 0 || heightInMeters <= 0)
+            {
+                Console.WriteLine("Weight and height must be greater than zero.");
+                Main();
+                return 0;
+            }
+
             string metImpToUpper = metricImperial.ToUpper();
 
             if (metImpToUpper == "METRIC")
             {
-                return weightInKg / (heightInMeters * heightInMeters);
+                return Math.Round(weightInKg / (heightInMeters * heightInMeters), 2);
             }
             else if (metImpToUpper == "IMPERIAL")
             {
-                return 703 * (weightInKg / (heightInMeters * heightInMeters));
+                return Math.Round(703 * (weightInKg / (heightInMeters * heightInMeters)), 2);
             }
             else
             {
