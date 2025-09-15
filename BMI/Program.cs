@@ -6,7 +6,7 @@
         {
             double weight, height;
 
-            Console.WriteLine("This is a BMI calculator, enter your height");
+            Console.WriteLine("This is a BMI calculator, enter your height in meters");
             height = double.Parse(Console.ReadLine());
             Console.WriteLine("enter your weight");
             weight = double.Parse(Console.ReadLine());
